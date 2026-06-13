@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none';">
+<title>sqlfmt</title>
+<script>
+  try {
+    if (localStorage.getItem('sqlfmt-theme') !== 'light')
+      document.documentElement.setAttribute('data-theme','dark');
+  } catch(e) {
+    document.documentElement.setAttribute('data-theme','dark');
+  }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-head">
+  <span class="brand">sqlfmt</span>
+  <nav class="site-nav">
+    <a href="https://github.com/edvinassvedas-dev/sqlfmt" target="_blank" rel="noopener">GitHub</a>
+    <button id="themeToggle">Light</button>
+  </nav>
+</header>
+
+<div class="grid">
+  <div class="box">
+    <div class="box-head">
+      <span class="label">SQL</span>
+      <span class="count" id="inCount"></span>
+    </div>
+    <textarea id="input" placeholder="paste SQL here" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+    <div class="box-foot">
+      <button id="clearBtn">Clear</button>
+      <button id="minifyBtn">Minify</button>
+      <button id="formatBtn" class="primary">Format</button>
+    </div>
+  </div>
+  <div class="box">
+    <div class="box-head">
+      <span class="label">Output</span>
+      <span class="error-msg" id="errorMsg"></span>
+    </div>
+    <textarea id="output" readonly placeholder="formatted SQL appears here" spellcheck="false"></textarea>
+    <div class="box-foot">
+      <button id="copyBtn" class="primary">Copy</button>
+    </div>
+  </div>
+</div>
+
+<div class="options">
+  <div class="opt-head"><span>Options</span><button id="resetBtn">Reset</button></div>
+  <div class="opt-grid">
+
+    <div class="opt-cell">
+      <label for="dialect" class="opt-label">Dialect</label>
+      <select id="dialect">
+        <option value="transactsql" selected>T-SQL</option>
+        <option value="spark">Spark</option>
+        <!-- <option value="sql">SQL (generic)</option> -->
+        <!-- <option value="postgresql">PostgreSQL</option> -->
+        <!-- <option value="mysql">MySQL</option> -->
+        <!-- <option value="mariadb">MariaDB</option> -->
+        <!-- <option value="sqlite">SQLite</option> -->
+        <!-- <option value="bigquery">BigQuery</option> -->
+        <!-- <option value="snowflake">Snowflake</option> -->
+        <!-- <option value="redshift">Redshift</option> -->
+        <!-- <option value="duckdb">DuckDB</option> -->
+        <!-- <option value="clickhouse">ClickHouse</option> -->
+        <!-- <option value="trino">Trino</option> -->
+        <!-- <option value="hive">Hive</option> -->
+        <!-- <option value="plsql">PL/SQL (Oracle)</option> -->
+      </select>
+    </div>
+
+    <div class="opt-cell">
+      <label for="keywordCase" class="opt-label">Keyword case</label>
+      <select id="keywordCase">
+        <option value="upper" selected>UPPER</option>
+        <option value="lower">lower</option>
+        <option value="preserve">preserve</option>
+      </select>
+    </div>
+
+    <div class="opt-cell">
+      <label for="indentStyle" class="opt-label">Indent style</label>
+      <select id="indentStyle">
+        <option value="standard" selected>standard</option>
+        <option value="tabularLeft">tabular left</option>
+        <option value="tabularRight">tabular right</option>
+      </select>
+    </div>
+
+    <div class="opt-cell">
+      <label for="tabWidth" class="opt-label">Indent</label>
+      <select id="tabWidth">
+        <option value="2">2 spaces</option>
+        <option value="4" selected>4 spaces</option>
+      </select>
+    </div>
+
+    <div class="opt-cell full">
+      <span class="opt-label">Behaviour</span>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox" id="autoFormat" checked>
+          <span>Auto-format on input<small>format as you type (debounced 300 ms)</small></span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<p class="foot-note">SQL formatting. Nothing else.</p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sql-formatter@15.8.1/dist/sql-formatter.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

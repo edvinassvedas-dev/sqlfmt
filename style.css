@@ -1,0 +1,296 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--bg); color: var(--text); }
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- LIGHT ---------- */
+:root {
+  color-scheme: light;
+
+  --bg:           #fff;
+  --surface:      #f0f0f0;
+  --surface-2:    #fafafa;
+  --hover:        #eee;
+
+  --border:       #999;
+  --border-2:     #ccc;
+  --border-3:     #ddd;
+  --border-input: #aaa;
+  --border-btn:   #888;
+
+  --text:         #111;
+  --text-2:       #555;
+  --text-3:       #666;
+  --text-4:       #777;
+  --text-5:       #888;
+
+  --accent:       #222;
+  --accent-fg:    #fff;
+  --accent-hover: #444;
+
+  --ok:           #2a7a2a;
+  --ok-fg:        #fff;
+
+  --error:        #cf222e;
+
+  --disabled-bg:  #f0f0f0;
+  --disabled-fg:  #999;
+
+  --focus:        #444;
+}
+
+/* ---------- DARK ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg:           #0d1117;
+  --surface:      #161b22;
+  --surface-2:    #161b22;
+  --hover:        #21262d;
+
+  --border:       #30363d;
+  --border-2:     #21262d;
+  --border-3:     #21262d;
+  --border-input: #30363d;
+  --border-btn:   #30363d;
+
+  --text:         #e6edf3;
+  --text-2:       #c9d1d9;
+  --text-3:       #8b949e;
+  --text-4:       #6e7681;
+  --text-5:       #6e7681;
+
+  --accent:       #1f6feb;
+  --accent-fg:    #ffffff;
+  --accent-hover: #388bfd;
+
+  --ok:           #238636;
+  --ok-fg:        #ffffff;
+
+  --error:        #f85149;
+
+  --disabled-bg:  #161b22;
+  --disabled-fg:  #6e7681;
+
+  --focus:        #1f6feb;
+}
+
+/* ---------- layout ---------- */
+.wrap { max-width: min(90%, 1400px); margin: 0 auto; padding: 20px; }
+
+/* ---------- header ---------- */
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-2);
+}
+
+.brand {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 15px;
+  letter-spacing: .01em;
+}
+
+.brand:hover { color: var(--text-3); }
+
+.site-nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text-3);
+  font-size: 13px;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav a:hover { color: var(--text); border-bottom-color: var(--border); }
+
+/* ---------- grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* ---------- box ---------- */
+.box {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 450px;
+}
+
+.box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.box-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border-2);
+  background: var(--surface-2);
+}
+
+/* ---------- textarea ---------- */
+textarea {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: clamp(100px, 25vh, 200px);
+}
+
+textarea:focus { outline: 1px solid var(--focus); outline-offset: -1px; }
+
+/* ---------- form elements ---------- */
+button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-btn);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover { background: var(--hover); }
+
+button.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+
+button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+button:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-fg);
+  border-color: var(--border-3);
+  cursor: default;
+}
+
+select, input[type=text], input[type=number] {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-input);
+  background: var(--bg);
+  color: var(--text);
+  outline: 0;
+}
+
+select:focus, input:focus { outline: 1px solid var(--focus); outline-offset: -1px; }
+
+/* ---------- options panel ---------- */
+.options {
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.opt-head {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+}
+
+.opt-cell {
+  padding: 12px;
+  border-right: 1px solid var(--border-3);
+  border-bottom: 1px solid var(--border-3);
+}
+
+.opt-cell.full {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+
+.opt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.opt-label .hint {
+  font-weight: 400;
+  color: var(--text-4);
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+/* ---------- checkboxes ---------- */
+.checks { display: flex; flex-direction: column; gap: 6px; }
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.check input[type=checkbox] { margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); }
+
+.check span small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-4);
+  margin-top: 1px;
+}
+
+/* ---------- helpers ---------- */
+.label     { font-weight: 600; }
+.count     { color: var(--text-3); font-size: 12px; }
+.error-msg { color: var(--error); font-size: 12px; }
+.foot-note { margin-top: 24px; color: var(--text-3); font-size: 13px; text-align: center; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .opt-grid { grid-template-columns: 1fr; }
+  .opt-cell, .opt-cell.full { border-right: 0; grid-column: auto; }
+  .box { min-height: 260px; }
+}
